@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Escuela de manejo en Tampico con los mejores cursos.">
+    <meta name="keywords" content="manejo, cursos, Tampico">
+    <meta name="robots" content="index, follow">
+    <title>Escuela de Manejo TM - Portafolio</title>
+    <link rel="icon" href="assets/img/Logo.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS para consistencia */
+        :root {
+            --primary-color: #FFC107;
+            --primary-dark: #DCA500;
+            --secondary-color: #2D3748;
+            --accent-color: #E53E3E;
+            --light-bg: #F7FAFC;
+            --dark-text: #2D3748;
+            --light-text: #A0AEC0;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: "Open Sans", sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header mejorado */
+        .header_section {
+            background-color: var(--white);
+            height: 70px;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header_container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+
+        .desktop_nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .desktop_nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .desktop_nav a:hover {
+            color: var(--primary-dark);
+        }
+
+        .desktop_nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .desktop_nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu_buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .header_login, .header_signup {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header_login {
+            background: transparent;
+            color: var(--dark-text);
+            border: 1px solid var(--dark-text);
+        }
+
+        .header_login:hover {
+            background: var(--dark-text);
+            color: var(--white);
+        }
+
+        .header_signup {
+            background: var(--primary-color);
+            color: var(--dark-text);
+        }
+
+        .header_signup:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .menu_icon {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .menu_icon span {
+            height: 3px;
+            width: 100%;
+            background-color: var(--dark-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .mobile_nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile_nav.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile_nav a {
+            display: block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .mobile_nav a:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+        }
+
+        /* Hero section mejorada */
+        .hero_section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/img/background.webp');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 70px;
+        }
+
+        .hero_container {
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero_title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero_description {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero_buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .hero_button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .hero_button.primary {
+            background: var(--primary-color);
+            color: var(--dark-text);
+        }
+
+        .hero_button.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .hero_button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero_button.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .hero_button.secondary:hover {
+            background: var(--white);
+            color: var(--dark-text);
+        }
+
+        .hero_scroll_indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        .hero_scroll_indicator span {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        /* Secciones comunes */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section_header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .section_header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .section_subtitle {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cursos mejorados */
+        .courses_section {
+            background-color: var(--white);
+        }
+
+        .courses_container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .course_article {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course_article:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .course_article.featured {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .course_article.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .course_badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course_title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            text-align: center;
+        }
+
+        .course_features {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .course_features p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .course_benefits {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .course_benefits li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        .course_benefits i {
+            color: #48BB78;
+        }
+
+        .course_price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .course_price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--light-text);
+        }
+
+        .course_button {
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary-color);
+            color: var(--dark-text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .course_button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .course_button.featured_btn {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        .course_button.featured_btn:hover {
+            background: #C53030;
+        }
+
+        /* Stats section */
+        .stats_section {
+            background: linear-gradient(to right, #2D3748, #4A5568);
+            color: var(--white);
+        }
+
+        .stats_container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .stat_item {
+            text-align: center;
+            padding: 1.5rem;
+            min-width: 200px;
+        }
+
+        .stat_number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .stat_label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* About us mejorado */
+        .aboutus_section {
+            background-color: var(--light-bg);
+        }
+
+        .aboutus_container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            gap: 3rem;
+        }
+
+        .aboutus_content {
+            flex: 1;
+        }
+
+        .aboutus_image {
+            flex: 1;
+        }
+
+        .aboutus_image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .aboutus_title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        .aboutus_description {
+            margin-bottom: 2rem;
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        .aboutus_features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature h5 {
+            font-size: 1rem;
+            color: var(--dark-text);
+        }
+
+        .aboutus_button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary-color);
+            color: var(--dark-text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .aboutus_button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Testimonials */
+        .testimonials_section {
+            background-color: var(--white);
+        }
+
+        .testimonials_container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .testimonial {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial_content {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+
+        .testimonial_author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial_author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial_author h5 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--dark-text);
+        }
+
+        .testimonial_author span {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* FAQ mejorado */
+        .faq_section {
+            background-color: var(--light-bg);
+        }
+
+        .faq_container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .faq_item {
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq_question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq_question:hover {
+            background-color: #f8f8f8;
+        }
+
+        .faq_question h5 {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+        }
+
+        .faq_question i {
+            transition: var(--transition);
+        }
+
+        .faq_item.active .faq_question i {
+            transform: rotate(180deg);
+        }
+
+        .faq_answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq_item.active .faq_answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 300px;
+        }
+
+        /* Colaboraciones */
+        .colaborations_section {
+            background-color: var(--white);
+        }
+
+        .colaborations_container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .colaborations_container img {
+            height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .colaborations_container img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta_section {
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            color: var(--dark-text);
+            text-align: center;
+        }
+
+        .cta_container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .cta_container h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta_container p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta_container button {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--dark-text);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cta_container button:hover {
+            background: #1A202C;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer mejorado */
+        .footer_section {
+            background-color: var(--dark-text);
+            color: var(--white);
+            padding: 4rem 0 1rem;
+        }
+
+        .footer_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer_content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer_info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer_logo {
+            height: 40px;
+            margin-bottom: 1rem;
+        }
+
+        .footer_info p {
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        .social_links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social_links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social_links a:hover {
+            background: var(--primary-color);
+            color: var(--dark-text);
+            transform: translateY(-3px);
+        }
+
+        .footer_links, .footer_contact {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer_links h5, .footer_contact h5 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer_links h5::after, .footer_contact h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer_links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .footer_links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer_contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer_bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        .footer_description {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Nuevas secciones añadidas */
+        .map_section {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+
+        .map_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .map_header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .map_header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .map_wrapper {
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .map_controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .map_control_btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-text);
+        }
+
+        .map_control_btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .map_info {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .map_info h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map_info h3 i {
+            color: var(--primary-color);
+        }
+
+        .map_info_content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info_item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: var(--light-bg);
+            border-radius: 8px;
+        }
+
+        .info_item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-text);
+            flex-shrink: 0;
+        }
+
+        .info_text h4 {
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .info_text p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para el popup personalizado */
+        .custom-popup {
+            padding: 1rem;
+        }
+
+        .popup-title {
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .popup-address {
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .popup-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--dark-text);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .popup-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Estilos para marcadores personalizados */
+        .custom-marker {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .user-marker {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* Reviews Section */
+        .reviews_section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .reviews_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .reviews_header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .reviews_header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .reviews_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review_card {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .review_stars {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .review_text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .review_author {
+            display: flex;
+            align-items: center;
+        }
+
+        .review_author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .author_info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author_info p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Sección Nosotros mejorada */
+        .about_section {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+
+        .about_container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .about_content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .about_features {
+            margin-top: 2.5rem;
+        }
+
+        .feature_item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .feature_icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: var(--dark-text);
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .feature_text h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+            color: var(--dark-text);
+        }
+
+        .feature_text p {
+            margin-bottom: 0;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        .about_image {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 1rem;
+        }
+
+        .about_image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Media Queries - Responsive Design */
+        @media (max-width: 1200px) {
+            .header_container, .courses_container, .stats_container, 
+            .aboutus_container, .testimonials_container, .faq_container,
+            .colaborations_container, .cta_container, .footer_container,
+            .map_container, .reviews_container, .about_container {
+                padding: 0 2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .aboutus_container, .about_container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .aboutus_features {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .about_container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .about_features {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature_item {
+                justify-content: flex-start;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero_title {
+                font-size: 2.2rem;
+            }
+            
+            .aboutus_features {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats_container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop_nav, .menu_buttons {
+                display: none;
+            }
+            
+            .menu_icon {
+                display: flex;
+            }
+            
+            .hero_title {
+                font-size: 2rem;
+            }
+            
+            .hero_description {
+                font-size: 1rem;
+            }
+            
+            .hero_buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section_header h2 {
+                font-size: 2rem;
+            }
+            
+            .stats_container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer_content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer_links h5::after, .footer_contact h5::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer_contact p {
+                justify-content: center;
+            }
+            
+            .social_links {
+                justify-content: center;
+            }
+            
+            .about_container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                padding: 0 1rem;
+            }
+            
+            .map_wrapper {
+                height: 300px;
+            }
+            
+            .reviews_grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses_container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .course_article {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .testimonials_container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .testimonial {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .feature_item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin-bottom: 2.5rem;
+            }
+            
+            .feature_icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+                width: 70px;
+                height: 70px;
+                font-size: 1.6rem;
+            }
+            
+            .about_content p {
+                text-align: center;
+            }
+            
+            .about_image {
+                justify-content: center;
+            }
+            
+            .about_image img {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header_container {
+                padding: 0 1rem;
+            }
+            
+            .hero_title {
+                font-size: 1.8rem;
+            }
+            
+            .hero_button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .course_article {
+                min-width: 100%;
+                padding: 1.5rem;
+            }
+            
+            .cta_container h3 {
+                font-size: 1.8rem;
+            }
+            
+            .cta_container p {
+                font-size: 1rem;
+            }
+            
+            .cta_container button {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .map_wrapper {
+                height: 250px;
+            }
+            
+            .stat_item {
+                min-width: 150px;
+                padding: 1rem;
+            }
+            
+            .stat_number {
+                font-size: 2.5rem;
+            }
+            
+            .aboutus_features {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature {
+                padding: 1rem;
+            }
+            
+            .footer_content {
+                gap: 1.5rem;
+            }
+            
+            .footer_contact p {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .footer_contact p i {
+                margin-right: 0;
+            }
+            
+            .about_content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero_title {
+                font-size: 1.6rem;
+            }
+            
+            .hero_description {
+                font-size: 0.9rem;
+            }
+            
+            .section_header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .course_title {
+                font-size: 1.3rem;
+            }
+            
+            .course_price {
+                font-size: 2rem;
+            }
+            
+            .about_content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .feature_icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.4rem;
+            }
+            
+            .review_card {
+                padding: 1.5rem;
+            }
+            
+            .review_author {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .review_author img {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+            
+            .feature_item {
+                padding: 0;
+            }
+        }
+
+        /* Estilos para tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .about_container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+            
+            .about_image img {
+                max-width: 350px;
+            }
+            
+            .feature_icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header_section">
+        <div class="header_container">
+            <img src="assets/img/Logo.webp" alt="Logo" class="logo">
+
+            <!-- Menú de navegación para desktop -->
+            <nav class="desktop_nav">
+                <a href="#courses_section">Cursos</a>
+                <a href="#about_section">Nosotros</a>
+                <a href="#reviews_section">Reseñas</a>
+                <a href="#faq_section">FAQ</a>
+                <a href="#contact_section">Contacto</a>
+            </nav>
+
+            <!-- Botones de acceso -->
+            <div class="menu_buttons" id="menu_buttons">
+                <a href="#"><button class="header_login">Iniciar sesión</button></a>
+                <a href="#"> <button class="header_signup">Registrarme</button></a>
+            </div>
+
+            <!-- Botón menú hamburguesa -->
+            <div class="menu_icon" id="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <nav class="mobile_nav" id="mobile_nav">
+            <a href="#courses_section">Cursos</a>
+            <a href="#about_section">Nosotros</a>
+            <a href="#reviews_section">Reseñas</a>
+            <a href="#faq_section">FAQ</a>
+            <a href="#contact_section">Contacto</a>
+            <a href="#">Iniciar sesión</a>
+            <a href="#">Registrarme</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero_section">
+            <div class="hero_container">
+                <h1 class="hero_title">Aprende a Conducir Seguro con Escuela de Manejo TM en Tampico</h1>
+                <p class="hero_description">Aprende a manejar con confianza en Tampico. Clases prácticas, personalizadas y sin estrés. ¡Inscríbete hoy y domina el camino!</p>
+                <div class="hero_buttons">
+                    <a href="#courses_section"><button class="hero_button primary">Ver cursos</button></a>
+                    <a href="#contact_section"><button class="hero_button secondary">Contactar</button></a>
+                </div>
+            </div>
+            <div class="hero_scroll_indicator">
+                <span>Desliza para descubrir</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Sección de Nosotros (mejorada) -->
+        <section class="about_section" id="about_section">
+            <div class="section_header">
+                <h2>Nuestra Historia</h2>
+                <p class="section_subtitle">Conoce más sobre nuestra escuela de manejo</p>
+            </div>
+            <div class="about_container">
+                <!-- Imagen primero en móvil -->
+                <div class="about_image">
+                    <img src="assets/img/team.jpg" alt="Nuestra escuela de manejo">
+                </div>
+                
+                <!-- Contenido después en móvil -->
+                <div class="about_content">
+                    <p>En Escuela de Manejo TM, llevamos más de 10 años formando conductores responsables y seguros en Tampico y sus alrededores. Nuestra misión es brindar una educación vial de calidad que permita a nuestros estudiantes desenvolverse con confianza y seguridad en cualquier situación de tránsito.</p>
+                    <p>Fundada por instructores certificados con amplia experiencia, nuestra escuela se ha consolidado como la opción preferida por aquellos que buscan aprender a manejar de manera efectiva y sin estrés.</p>
+                    
+                    <div class="about_features">
+                        <div class="feature_item">
+                            <div class="feature_icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="feature_text">
+                                <h3>Instructores Certificados</h3>
+                                <p>Profesionales con amplia experiencia y certificaciones</p>
+                            </div>
+                        </div>
+                        <div class="feature_item">
+                            <div class="feature_icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="feature_text">
+                                <h3>Vehículos Modernos</h3>
+                                <p>Flota actualizada con doble comando para mayor seguridad</p>
+                            </div>
+                        </div>
+                        <div class="feature_item">
+                            <div class="feature_icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="feature_text">
+                                <h3>Método Comprobado</h3>
+                                <p>Técnicas de enseñanza que garantizan el aprendizaje</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses_section" id="courses_section">
+            <div class="section_header">
+                <h2 class="courses_title">Nuestros Cursos</h2>
+                <p class="section_subtitle">Elige el programa que mejor se adapte a tus necesidades</p>
+            </div>
+            <div class="courses_container">
+                <!--Curso Esencial-->
+                <article class="course_article">
+                    <div class="course_badge">Popular</div>
+                    <h3 class="course_title">CURSO ESENCIAL</h3>
+                    <div class="course_features">
+                        <p><i class="fas fa-clock"></i> Duración: 10 h (2 horas diarias)</p>
+                        <p><i class="fas fa-calendar"></i> LUNES A VIERNES</p>
+                    </div>
+                    <ul class="course_benefits">
+                        <li><i class="fas fa-check-circle"></i> Clase de tránsito vial</li>
+                        <li><i class="fas fa-check-circle"></i> Clase de mecánica básica</li>
+                        <li><i class="fas fa-check-circle"></i> Clase práctica</li>
+                    </ul>
+                    <div class="course_price">$2,800 <span>MXN</span></div>
+                    <button class="course_button" onclick="window.location.href='#'">Inscribirme ahora</button>
+                </article>
+                
+                <!--Curso Fundamental-->
+                <article class="course_article featured">
+                    <div class="course_badge">Recomendado</div>
+                    <h3 class="course_title">CURSO FUNDAMENTAL</h3>
+                    <div class="course_features">
+                        <p><i class="fas fa-clock"></i> Duración: 20 h (10 clases de 2 horas)</p>
+                        <p><i class="fas fa-calendar"></i> LUNES A VIERNES</p>
+                    </div>
+                    <ul class="course_benefits">
+                        <li><i class="fas fa-check-circle"></i> Clase de tránsito vial</li>
+                        <li><i class="fas fa-check-circle"></i> Clase de mecánica básica</li>
+                        <li><i class="fas fa-check-circle"></i> Clase práctica</li>
+                        <li><i class="fas fa-heart"></i> Ideal para personas con amaxofobia (miedo intenso a conducir)</li>
+                    </ul>
+                    <div class="course_price">$5,600 <span>MXN</span></div>
+                    <button class="course_button featured_btn" onclick="window.location.href='#'">Inscribirme ahora</button>
+                </article>
+                
+                <!--Curso Intensivo-->
+                <article class="course_article">
+                    <h3 class="course_title">CURSO INTENSIVO</h3>
+                    <div class="course_features">
+                        <p><i class="fas fa-clock"></i> Duración: 8 h (4 horas diarias)</p>
+                        <p><i class="fas fa-calendar"></i> SÁBADO Y DOMINGO</p>
+                    </div>
+                    <ul class="course_benefits">
+                        <li><i class="fas fa-check-circle"></i> Clase de tránsito vial</li>
+                        <li><i class="fas fa-check-circle"></i> Clase de mecánica básica</li>
+                        <li><i class="fas fa-check-circle"></i> Clase práctica</li>
+                    </ul>
+                    <div class="course_price">$2,900 <span>MXN</span></div>
+                    <button class="course_button" onclick="window.location.href='#'">Inscribirme ahora</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="stats_section">
+            <div class="stats_container">
+                <div class="stat_item">
+                    <div class="stat_number" data-count="95">0</div>
+                    <div class="stat_label">Éxito en examen</div>
+                </div>
+                <div class="stat_item">
+                    <div class="stat_number" data-count="500">0</div>
+                    <div class="stat_label">Estudiantes</div>
+                </div>
+                <div class="stat_item">
+                    <div class="stat_number" data-count="10">0</div>
+                    <div class="stat_label">Años de experiencia</div>
+                </div>
+                <div class="stat_item">
+                    <div class="stat_number" data-count="98">0</div>
+                    <div class="stat_label">Satisfacción</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Reviews (nueva) -->
+        <section class="reviews_section" id="reviews_section">
+            <div class="reviews_container">
+                <div class="reviews_header">
+                    <h2>Opiniones de Nuestros Estudiantes</h2>
+                    <p>Lo que dicen quienes han confiado en nosotros</p>
+                </div>
+                
+                <div class="reviews_grid">
+                    <div class="review_card">
+                        <div class="review_stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review_text">Excelente escuela, los instructores son muy pacientes y explican muy bien. Ahora me siento segura manejando en cualquier situación.</p>
+                        <div class="review_author">
+                            <img src="assets/img/student1.webp" alt="María González">
+                            <div class="author_info">
+                                <h4>María González</h4>
+                                <p>Curso Fundamental</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review_card">
+                        <div class="review_stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review_text">Aprendí en poco tiempo gracias a su método práctico. Super recomendable para quienes tenemos miedo al volante.</p>
+                        <div class="review_author">
+                            <img src="assets/img/student2.webp" alt="Carlos Mendoza">
+                            <div class="author_info">
+                                <h4>Carlos Mendoza</h4>
+                                <p>Curso Intensivo</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review_card">
+                        <div class="review_stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="review_text">Los profesores se adaptan a tu ritmo de aprendizaje. Aprobé el examen en mi primer intento. ¡Gracias Escuela TM!</p>
+                        <div class="review_author">
+                            <img src="assets/img/student3.webp" alt="Ana Rodríguez">
+                            <div class="author_info">
+                                <h4>Ana Rodríguez</h4>
+                                <p>Curso Esencial</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aboutus_section" id="aboutus_section">
+            <div class="aboutus_container">
+                <div class="aboutus_content">
+                    <h4 class="aboutus_title">¿Por qué debes de elegirnos?</h4>
+                    <p class="aboutus_description">Somos la escuela de manejo más confiable en Tampico. Con instructores certificados y un enfoque 100% adaptado a ti, garantizamos que aprenderás a conducir con seguridad y confianza. Más que un curso, es el primer paso hacia tu independencia al volante. ¡Con nosotros, conducir nunca fue tan sencillo!</p>
+                    <div class="aboutus_features">
+                        <div class="feature">
+                            <i class="fas fa-user-check"></i>
+                            <h5>Instructores certificados</h5>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-car-side"></i>
+                            <h5>Vehículos modernos</h5>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h5>Horarios flexibles</h5>
+                        </div>
+                    </div>
+                    <button class="aboutus_button">Contáctanos ahora</button>
+                </div>
+                <div class="aboutus_image">
+                    <img src="assets/img/img2.jpg" alt="Clase de manejo">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Mapa (nueva) -->
+        <section class="map_section" id="map_section">
+            <div class="map_container">
+                <div class="map_header">
+                    <h2>Nuestra Ubicación</h2>
+                    <p>Ven a visitarnos en nuestro centro de entrenamiento en Tampico</p>
+                </div>
+                
+                <div class="map_wrapper">
+                    <div id="map"></div>
+                    
+                    <div class="map_controls">
+                        <button class="map_control_btn" id="zoom-in" title="Acercar">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="map_control_btn" id="zoom-out" title="Alejar">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="map_control_btn" id="locate-me" title="Mi ubicación">
+                            <i class="fas fa-location-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="map_info">
+                    <h3><i class="fas fa-info-circle"></i> Información de contacto</h3>
+                    <div class="map_info_content">
+                        <div class="info_item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info_text">
+                                <h4>Dirección</h4>
+                                <p>Blvd. A. López Mateos 110, Unidad Nacional, 89410 Cd Madero, Tamps.</p>
+                            </div>
+                        </div>
+                        <div class="info_item">
+                            <i class="fas fa-phone"></i>
+                            <div class="info_text">
+                                <h4>Teléfono</h4>
+                                <p>8333915011</p>
+                            </div>
+                        </div>
+                        <div class="info_item">
+                            <i class="fas fa-clock"></i>
+                            <div class="info_text">
+                                <h4>Horario</h4>
+                                <p>Lunes a Viernes: 8:00 AM - 8:00 PM<br>Sábados: 9:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="colaborations_section">
+            <div class="section_header">
+                <h4>Instituciones que confían en nosotros</h4>
+            </div>
+            <div class="colaborations_container">
+                <img src="assets/img/IEST.webp" alt="IEST Logo">
+                <img src="assets/img/UNE.webp" alt="UNE Logo">
+                <img src="assets/img/UAT.webp" alt="UAT Logo">
+                <img src="assets/img/LaSalle.webp" alt="La salle Logo">
+                <img src="assets/img/GEM.webp" alt="GEM Logo">
+            </div>
+        </section>
+
+        <section class="cta_section">
+            <div class="cta_container">
+                <h3>¿Listo para comenzar tu aventura al volante?</h3>
+                <p>Regístrate hoy y obtén un 10% de descuento en tu primer curso</p>
+                <button onclick="window.location.href='#'">¡Quiero aprender a manejar!</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer_section" id="contact_section">
+        <div class="footer_container">
+            <div class="footer_content">
+                <div class="footer_info">
+                    <p>La escuela de manejo líder en Tampico con años de experiencia formando conductores responsables y seguros.</p>
+                    <div class="social_links">
+                        <a href="https://www.facebook.com/clasesdemanejoentampico/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/escuelademanejotm/?hl=es" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/528333915011" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer_links">
+                    <h5>Enlaces rápidos</h5>
+                    <a href="#courses_section">Cursos</a>
+                    <a href="#about_section">Nosotros</a>
+                    <a href="#reviews_section">Reseñas</a>
+                    <a href="#faq_section">Preguntas frecuentes</a>
+                    <a href="#contact_section">Contacto</a>
+                </div>
+                <div class="footer_contact">
+                    <h5>Contacto</h5>
+                    <p><i class="fas fa-map-marker-alt"></i> Blvd. A. López Mateos 110, Unidad Nacional, 89410 Cd Madero, Tamps.</p>
+                    <p><i class="fas fa-phone"></i> 8333915011</p>
+                    <p><i class="fas fa-envelope"></i> escuelademanejotm@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer_bottom">
+                <p class="footer_description">© 2025 Escuela de manejo TM. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Script para mostrar/ocultar el menú hamburguesa
+        const menuIcon = document.getElementById('menu_icon');
+        const mobileNav = document.getElementById('mobile_nav');
+
+        menuIcon.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            menuIcon.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        const navLinks = document.querySelectorAll('.mobile_nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                menuIcon.classList.remove('active');
+            });
+        });
+
+        // Animación de contador para stats
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat_number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = Math.ceil(target / speed);
+
+                if (count < target) {
+                    counter.innerText = Math.min(count + increment, target);
+                    setTimeout(() => animateCounter(), 1);
+                }
+            });
+        }
+
+        // Activar contador cuando la sección es visible
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq_item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq_question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header_section');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+                header.style.height = '60px';
+            } else {
+                header.style.boxShadow = '0 4px 6px rgba(108, 108, 108, 0.2)';
+                header.style.height = '70px';
+            }
+        });
+
+        // Inicializar el mapa
+        function initMap() {
+            // Coordenadas de la escuela (Tampico, México)
+            const schoolLocation = [22.26848847970949, -97.8503577249316];
+
+            // Crear el mapa con un estilo más atractivo
+            const map = L.map('map', {
+                center: schoolLocation,
+                zoom: 15,
+                zoomControl: false // Desactivamos el control por defecto para personalizarlo
+            });
+
+            // Añadir capa de OpenStreetMap con un estilo más moderno
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // Crear un icono personalizado
+            const schoolIcon = L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background-color: #FFC107; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.2);"><i class="fas fa-car" style="color: #2D3748; font-size: 18px;"></i></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40]
+            });
+
+            // Añadir marcador personalizado
+            const marker = L.marker(schoolLocation, { icon: schoolIcon }).addTo(map);
+
+            // Popup personalizado
+            const popupContent = `
+                <div class="custom-popup">
+                    <div class="popup-title">Escuela de Manejo TM</div>
+                    <div class="popup-address">Blvd. A. López Mateos 110, Unidad Nacional, 89410 Cd Madero, Tamps.</div>
+                    <div><strong>Teléfono:</strong> 8333915011</div>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=22.26848847970949,-97.8503577249316" target="_blank" class="popup-button">Cómo llegar</a>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent, {
+                maxWidth: 300,
+                className: 'custom-popup-container'
+            }).openPopup();
+
+            // Controles personalizados
+            document.getElementById('zoom-in').addEventListener('click', () => {
+                map.zoomIn();
+            });
+
+            document.getElementById('zoom-out').addEventListener('click', () => {
+                map.zoomOut();
+            });
+
+            document.getElementById('locate-me').addEventListener('click', () => {
+                if ("geolocation" in navigator) {
+                    navigator.geolocation.getCurrentPosition((position) => {
+                        const userLocation = [
+                            position.coords.latitude,
+                            position.coords.longitude
+                        ];
+
+                        L.marker(userLocation, {
+                            icon: L.divIcon({
+                                className: 'user-marker',
+                                html: '<div style="background-color: #E53E3E; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.2);"><i class="fas fa-user" style="color: white; font-size: 12px;"></i></div>',
+                                iconSize: [30, 30],
+                                iconAnchor: [15, 30]
+                            })
+                        }).addTo(map).bindPopup('¡Estás aquí!').openPopup();
+
+                        // Ajustar la vista para mostrar ambas ubicaciones
+                        const bounds = L.latLngBounds([schoolLocation, userLocation]);
+                        map.fitBounds(bounds, { padding: [50, 50] });
+                    }, (error) => {
+                        alert('No se pudo obtener tu ubicación. Asegúrate de tener activado el GPS.');
+                    });
+                } else {
+                    alert('Tu navegador no soporta geolocalización.');
+                }
+            });
+
+            // Añadir un círculo de radio alrededor de la ubicación
+            L.circle(schoolLocation, {
+                color: '#FFC107',
+                fillColor: '#FFC107',
+                fillOpacity: 0.1,
+                radius: 500
+            }).addTo(map);
+        }
+
+        // Inicializar cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            // Iniciar animación de contadores si la sección está visible
+            const statsSection = document.querySelector('.stats_section');
+            if (statsSection && isInViewport(statsSection)) {
+                animateCounter();
+            }
+
+            // Observar sección de stats para animar cuando sea visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+
+            // Inicializar el mapa
+            initMap();
+        });
+    </script>
+</body>
+</html>

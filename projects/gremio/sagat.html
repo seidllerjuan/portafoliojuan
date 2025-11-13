@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Gremio Anestesiología de Tamaulipas</title>
+</head>
+<style>
+    /* Variables y Reset */
+:root {
+    --azul-profundo: #1a365d;
+    --azul-medio: #2c5282;
+    --azul-claro: #4299e1;
+    --blanco: #ffffff;
+    --gris-claro: #f7fafc;
+    --gris-medio: #e2e8f0;
+    --gris-oscuro: #4a5568;
+    --dorado: #d69e2e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.gremio-anestesia {
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--gris-oscuro);
+    background-color: var(--gris-claro);
+    overflow-x: hidden;
+}
+
+/* Estilos generales del header */
+.gremio-header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.gremio-header-scrolled {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gremio-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Estilos del logo */
+.gremio-logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.gremio-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+}
+
+/* .gremio-logo-icon {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+    color: #0066cc;
+} */
+
+/* Estilos para la imagen del logo */
+.gremio-logo-img {
+    width: 50px;
+    height: auto;
+    margin-right: 15px;
+}
+
+/* Ajusta los estilos existentes del logo para acomodar la imagen */
+.gremio-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .gremio-logo-img {
+        width: 30px;
+        /* Tamaño más pequeño para móviles */
+    }
+
+    .gremio-logo-text {
+        font-size: 1rem;
+        /* Tamaño de texto más pequeño para móviles */
+    }
+
+    .gremio-logo-subtext {
+        font-size: 0.7rem;
+    }
+}
+
+.gremio-logo-text-container {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.gremio-logo-main-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.gremio-logo-subtext {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.gremio-logo-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.gremio-logo-subtext {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+
+/* Estilos del menú de navegación */
+.gremio-nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.gremio-nav-item {
+    margin-left: 1.5rem;
+}
+
+.gremio-nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.gremio-nav-link:hover {
+    color: #0066cc;
+}
+
+.gremio-nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #0066cc;
+    transition: width 0.3s ease;
+}
+
+.gremio-nav-link:hover::after {
+    width: 100%;
+}
+
+/* Estilos del botón de login */
+.gremio-login-btn {
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.gremio-login-btn:hover {
+    background-color: #0052a3;
+}
+
+/* Estilos del botón móvil (hamburguesa) */
+.gremio-mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+    padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .gremio-nav-container {
+        padding: 1rem;
+    }
+
+    .gremio-logo-main-text {
+        font-size: 1rem;
+    }
+
+    .gremio-logo-subtext {
+        font-size: 0.7rem;
+    }
+
+    .gremio-logo-img {
+        width: 40px;
+        margin-right: 10px;
+    }
+
+    .gremio-mobile-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #333;
+        padding: 0.5rem;
+    }
+
+    .gremio-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 1rem 0;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .gremio-nav.gremio-nav-active {
+        max-height: 500px;
+        opacity: 1;
+    }
+
+    .gremio-nav-menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gremio-nav-item {
+        margin: 0.5rem 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .gremio-nav-link {
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    .gremio-login-btn {
+        width: 80%;
+        margin: 0.5rem auto;
+        display: block;
+    }
+}
+
+/* Hero Section */
+.gremio-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.85)),
+        url('../assets/photo-1579684453423-f84349ef60b0.jpg') no-repeat center center;
+    padding: 100px 0 80px;
+    color: var(--blanco);
+}
+
+.gremio-hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gremio-hero-content {
+    flex: 1;
+    padding-right: 50px;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gremio-hero-title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.gremio-hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    margin-bottom: 35px;
+    line-height: 1.7;
+    opacity: 0.9;
+    max-width: 600px;
+}
+
+.gremio-hero-ctas {
+    display: flex;
+    gap: 15px;
+}
+
+.gremio-primary-btn {
+    background-color: var(--blanco);
+    color: var(--azul-profundo);
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    text-align: center;
+    display: inline-block;
+}
+
+.gremio-primary-btn:hover {
+    background-color: var(--gris-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+.gremio-secondary-btn {
+    background-color: transparent;
+    color: var(--blanco);
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid var(--blanco);
+    transition: all 0.3s ease;
+    text-align: center;
+    display: inline-block;
+}
+
+.gremio-secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.gremio-hero-img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* About Section */
+.gremio-about {
+    padding: 100px 0;
+    background-color: var(--blanco);
+}
+
+.gremio-section-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--azul-profundo);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gremio-section-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--dorado);
+}
+
+.gremio-section-subtitle {
+    text-align: center;
+    color: var(--gris-oscuro);
+    max-width: 700px;
+    margin: 25px auto 60px;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    line-height: 1.7;
+    opacity: 0.9;
+    padding: 0 20px;
+}
+
+.gremio-about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    align-items: center;
+}
+
+.gremio-about-content {
+    animation: fadeInLeft 1s ease;
+}
+
+.gremio-about-text {
+    color: var(--gris-oscuro);
+    margin-bottom: 20px;
+    line-height: 1.8;
+    font-size: clamp(0.95rem, 2vw, 1rem);
+}
+
+.gremio-about-img {
+    width: 100%;
+    border-radius: 10px;
+    height: auto;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeInRight 1s ease;
+}
+
+/* Values Section */
+.gremio-values {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--azul-profundo) 0%, #15325a 100%);
+    color: var(--blanco);
+}
+
+.gremio-values-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gremio-value-card {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 35px 30px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInUp 0.6s ease;
+}
+
+.gremio-value-card:hover {
+    transform: translateY(-10px);
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.gremio-value-icon {
+    font-size: 2.8rem;
+    color: var(--dorado);
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.gremio-value-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.gremio-value-desc {
+    opacity: 0.85;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Services Section */
+.gremio-services {
+    padding: 100px 0;
+    background-color: var(--gris-claro);
+}
+
+.gremio-services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.gremio-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.gremio-service-card {
+    background-color: var(--blanco);
+    border-radius: 10px;
+    padding: 35px 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    border-top: 4px solid var(--azul-claro);
+}
+
+.gremio-service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.gremio-service-icon {
+    font-size: 2.5rem;
+    color: var(--azul-medio);
+    margin-bottom: 20px;
+}
+
+.gremio-service-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--azul-profundo);
+}
+
+.gremio-service-desc {
+    color: var(--gris-oscuro);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* Stats Section */
+.gremio-stats {
+    padding: 80px 0;
+    background-color: var(--azul-medio);
+    color: var(--blanco);
+}
+
+.gremio-stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.gremio-stat-item {
+    animation: fadeInUp 0.5s ease;
+}
+
+.gremio-stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dorado);
+}
+
+.gremio-stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+}
+
+/* CTA Section */
+.gremio-cta {
+    padding: 120px 0;
+    background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)),
+        url('../assets/photo-1588776814546-1ffcf47267a5.jpg') no-repeat center center;
+    background-size: cover;
+    color: var(--blanco);
+    text-align: center;
+}
+
+.gremio-cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.gremio-cta-title {
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.gremio-cta-text {
+    margin-bottom: 40px;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    opacity: 0.9;
+    line-height: 1.7;
+}
+
+/* Footer */
+.gremio-footer {
+    background-color: var(--azul-profundo);
+    color: var(--blanco);
+    padding: 80px 0 30px;
+}
+
+.gremio-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 50px;
+}
+
+.gremio-footer-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+
+.gremio-footer-logo-icon {
+    font-size: 1.8rem;
+    color: var(--blanco);
+    margin-right: 10px;
+}
+
+.gremio-footer-logo-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--blanco);
+}
+
+.gremio-footer-about {
+    margin-bottom: 20px;
+    opacity: 0.8;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.gremio-social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.gremio-social-link {
+    color: var(--blanco);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.gremio-social-link:hover {
+    color: var(--dorado);
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+.gremio-footer-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.gremio-footer-heading::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 3px;
+    bottom: -8px;
+    left: 0;
+    background-color: var(--dorado);
+}
+
+.gremio-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.gremio-footer-item {
+    margin-bottom: 12px;
+}
+
+.gremio-footer-link {
+    color: var(--gris-medio);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.gremio-footer-link:hover {
+    color: var(--dorado);
+    opacity: 1;
+    padding-left: 5px;
+}
+
+.gremio-footer-bottom {
+    text-align: center;
+    padding-top: 50px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .gremio-nav-container {
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .gremio-hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .gremio-hero-content {
+        padding-right: 0;
+        margin-bottom: 50px;
+    }
+
+    .gremio-hero-ctas {
+        justify-content: center;
+    }
+
+    .gremio-about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .gremio-section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Mantén el resto del CSS como está */
+@media (max-width: 768px) {
+    .gremio-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .gremio-section-title {
+        font-size: 2rem;
+    }
+
+    .gremio-cta-title {
+        font-size: 2rem;
+    }
+
+    .gremio-logo-text {
+        font-size: 1.1rem;
+    }
+
+    .gremio-logo-subtext {
+        font-size: 0.6rem;
+    }
+
+    .gremio-values-container,
+    .gremio-services-grid,
+    .gremio-stats-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gremio-service-card,
+    .gremio-value-card {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .gremio-hero-title {
+        font-size: 1.8rem;
+    }
+
+    .gremio-hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .gremio-hero-ctas {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .gremio-primary-btn,
+    .gremio-secondary-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .gremio-section-title {
+        font-size: 1.8rem;
+    }
+
+    .gremio-footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .gremio-footer-logo {
+        justify-content: center;
+    }
+
+    .gremio-social-links {
+        justify-content: center;
+    }
+
+    .gremio-footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .gremio-nav-container {
+        padding: 15px 20px;
+    }
+
+    .gremio-hero {
+        padding: 100px 0 60px;
+    }
+
+    .gremio-about,
+    .gremio-values,
+    .gremio-services,
+    .gremio-cta {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .gremio-hero-title {
+        font-size: 1.6rem;
+    }
+
+    .gremio-logo-text {
+        font-size: 1rem;
+    }
+
+    .gremio-logo-icon {
+        font-size: 1.5rem;
+    }
+
+    .gremio-hero-ctas {
+        width: 100%;
+    }
+
+    .gremio-nav-container {
+        padding: 12px 15px;
+    }
+}
+
+/* Blog Section */
+.gremio-blog {
+    padding: 100px 0;
+    background-color: var(--blanco);
+}
+
+.gremio-blog-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.gremio-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.gremio-blog-card {
+    background-color: var(--gris-claro);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.gremio-blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.gremio-blog-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.gremio-blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gremio-blog-card:hover .gremio-blog-image img {
+    transform: scale(1.05);
+}
+
+.gremio-blog-content {
+    padding: 25px;
+}
+
+.gremio-blog-date {
+    display: block;
+    color: var(--azul-claro);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.gremio-blog-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--azul-profundo);
+    line-height: 1.4;
+}
+
+.gremio-blog-excerpt {
+    color: var(--gris-oscuro);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.gremio-blog-link {
+    color: var(--azul-medio);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.gremio-blog-link i {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.gremio-blog-link:hover {
+    color: var(--azul-profundo);
+}
+
+.gremio-blog-link:hover i {
+    transform: translateX(5px);
+}
+
+.gremio-blog-cta {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gremio-blog {
+        padding: 70px 0;
+    }
+
+    .gremio-blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gremio-blog-image {
+        height: 180px;
+    }
+}
+
+
+/* Estilos para la sección de historia */
+.gremio-history {
+    padding: 4rem 2rem;
+    background-color: #f8f9fa;
+}
+
+.gremio-history-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #2c3e50;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+    border-radius: 3px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -12px;
+    background-color: white;
+    border: 4px solid #2c3e50;
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -12px;
+}
+
+.timeline-content {
+    padding: 20px 30px;
+    background-color: white;
+    position: relative;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilos para misión y visión */
+.gremio-mission {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: white;
+}
+
+.gremio-mission-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.mission-vision-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mission-vision-card i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #f1c40f;
+}
+
+.mission-vision-card h2 {
+    margin-bottom: 1rem;
+    color: white;
+}
+
+/* Estilos para los highlights en about */
+.gremio-about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.highlight-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.highlight-card i {
+    color: #3498db;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.highlight-card h3 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+.highlight-card ul {
+    padding-left: 1.5rem;
+}
+
+.highlight-card ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline::after {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item::after {
+        left: 18px;
+    }
+
+    .timeline-item:nth-child(even) {
+        left: 0;
+    }
+
+    .gremio-mission-container,
+    .gremio-about-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gremio-values-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--blanco);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gremio-values-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--dorado);
+}
+
+.gremio-values-subtitle {
+    text-align: center;
+    color: var(--blanco);
+    max-width: 700px;
+    margin: 25px auto 60px;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    line-height: 1.7;
+    opacity: 0.9;
+    padding: 0 20px;
+}
+.gremio-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000; /* Asegurar que esté por encima de todo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.gremio-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    width: 80%;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideDown 0.3s ease-out;
+}
+
+.gremio-modal-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.gremio-modal-close:hover,
+.gremio-modal-close:focus {
+    color: #000;
+    outline: none;
+}
+
+.gremio-modal-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gremio-modal-title {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.gremio-modal-date {
+    display: block;
+    margin-top: 5px;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.gremio-modal-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.gremio-modal-text {
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-line; /* Para mantener saltos de línea */
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { 
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .gremio-modal-content {
+        width: 90%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+    
+    .gremio-modal-close {
+        right: 15px;
+        top: 15px;
+        font-size: 24px;
+    }
+}
+</style>
+
+<body class="gremio-anestesia">
+    <!-- Header -->
+    <header class="gremio-header" id="gremioHeader">
+        <div class="gremio-nav-container">
+            <div class="gremio-logo-container">
+                <a href="#" class="gremio-logo">
+                    <img src="../assets/logo.png" alt="Logo del Gremio de Anestesiología" class="gremio-logo-img">
+                    <div class="gremio-logo-text-container">
+                        <span class="gremio-logo-main-text">Gremio de Anestesiología</span>
+                        <span class="gremio-logo-subtext">de Tamaulipas</span>
+                    </div>
+                </a>
+            </div>
+
+            <button class="gremio-mobile-btn" id="gremioMobileBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="gremio-nav">
+                <ul class="gremio-nav-menu" id="gremioNavMenu">
+                    <li class="gremio-nav-item"><a href="#about" class="gremio-nav-link">Nuestro Colegio</a></li>
+                    <li class="gremio-nav-item"><a href="#history" class="gremio-nav-link">Historia</a></li>
+                    <li class="gremio-nav-item"><a href="#mission" class="gremio-nav-link">Misión y Visión</a></li>
+                    <li class="gremio-nav-item"><a href="#values" class="gremio-nav-link">Valores</a></li>
+                    <li class="gremio-nav-item"><a href="#services" class="gremio-nav-link">Servicios</a></li>
+                    <li class="gremio-nav-item"><a href="#blog" class="gremio-nav-link">Noticias</a></li>
+                    <li class="gremio-nav-item">
+                        <button onclick="window.location.href='/login'" class="gremio-login-btn">Acceso
+                            Miembros</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gremio-hero">
+        <div class="gremio-hero-container">
+            <div class="gremio-hero-content">
+                <h1 class="gremio-hero-title">Excelencia en Anestesiología para Tamaulipas</h1>
+                <p class="gremio-hero-subtitle">Asociación Civil de profesionales de la salud, sin fines de lucro ni
+                    afiliación política o religiosa. Comprometida con la calidad y seguridad perioperatoria, emite
+                    dictámenes especializados y colabora con instituciones públicas y privadas para garantizar una
+                    anestesia segura y eficaz.</p>
+                <div class="gremio-hero-ctas">
+                    <a href="#about" class="gremio-primary-btn">Conoce más</a>
+                    <a href="#contact" class="gremio-secondary-btn">Contáctanos</a>
+                </div>
+            </div>
+            <div class="gremio-hero-image">
+                <img src="../assets/photo-1551601651-bc60f254d532.jpg" alt="Profesionales de anestesiología"
+                    class="gremio-hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Nuestro Colegio -->
+    <section class="gremio-about" id="about">
+        <h2 class="gremio-section-title">Nuestro Colegio</h2>
+        <p class="gremio-section-subtitle">El Gremio de Anestesiología de Tamaulipas es una asociación comprometida con
+            la excelencia en la práctica médica</p>
+
+        <div class="gremio-about-container">
+            <div class="gremio-about-content">
+                <p class="gremio-about-text">Fundado en 1995, el Gremio de Anestesiología de Tamaulipas reúne a los
+                    profesionales más destacados en el campo de la anestesiología en el estado. Nuestra misión es
+                    promover la más alta calidad en la práctica anestésica mediante la educación continua, investigación
+                    y establecimiento de estándares de seguridad.</p>
+
+                <div class="gremio-about-highlights">
+                    <div class="highlight-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Objetivos</h3>
+                        <ul>
+                            <li>Avances en anestesiología</li>
+                            <li>Educación continua</li>
+                            <li>Investigación científica</li>
+                            <li>Colaboración interinstitucional</li>
+                            <li>Difusión de evidencias científicas</li>
+                            <li>Organización de eventos científicos</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-card">
+                        <i class="fas fa-users"></i>
+                        <h3>El Colegio</h3>
+                        <p>Somos una institución dedicada a la formación y actualización de especialistas en
+                            anestesiología. A
+                            través de la educación y la innovación, fortalecemos el desarrollo profesional y la
+                            excelencia en la
+                            práctica médica.</p>
+                    </div>
+                </div>
+
+                <a href="#history" class="gremio-primary-btn">Conoce nuestra historia</a>
+            </div>
+            <img src="../assets/logo.png" alt="Equipo médico" class="gremio-about-img">
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="gremio-history" id="history">
+        <div class="gremio-history-container">
+            <h2 class="gremio-section-title">Nuestra Historia</h2>
+            <p class="gremio-section-subtitle">Una tradición de excelencia en anestesiología</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1934-1940</div>
+                    <div class="timeline-content">
+                        <h3>Inicios</h3>
+                        <p>La Sociedad Mexicana de Anestesiología nació con un espíritu idealista y romántico, buscando
+                            establecer
+                            bases sólidas para la especialidad. Sus primeras reuniones fueron itinerantes, realizándose
+                            en
+                            departamentos rentados o en las casas de los presidentes en turno.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1940-1968</div>
+                    <div class="timeline-content">
+                        <h3>Desarrollo y Consolidación</h3>
+                        <p>A partir de 1940, el desarrollo de la anestesia en México fue paralelo a los avances en los
+                            principales
+                            centros quirúrgicos del extranjero. En 1944, se publicó el primer trabajo sobre intubación
+                            endotraqueal en
+                            el país. En 1948, se nombraron los primeros socios correspondientes.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1968</div>
+                    <div class="timeline-content">
+                        <h3>Adquisición de Sede</h3>
+                        <p>En 1968, la Sociedad adquirió su primer domicilio propio en la colonia Roma. Posteriormente,
+                            en la
+                            presidencia del Dr. Antonio Castellanos Olivares, se gestionó la compra y renovación de una
+                            nueva sede en
+                            la colonia Del Valle.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1995</div>
+                    <div class="timeline-content">
+                        <h3>Fundación en Tamaulipas</h3>
+                        <p>El Gremio de Anestesiología de Tamaulipas se funda para representar a los profesionales de la
+                            especialidad en el estado, continuando con la tradición de excelencia y compromiso con la
+                            seguridad del
+                            paciente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and Vision Section -->
+    <section class="gremio-mission" id="mission">
+        <div class="gremio-mission-container">
+            <div class="mission-vision-card">
+                <div class="mission-content">
+                    <i class="fas fa-bullseye"></i>
+                    <h2>Misión</h2>
+                    <p>Contribuir al desarrollo profesional de los Anestesiólogos y de la sociedad en general, bajo el
+                        más
+                        completo sentido humanístico, de competencia académica y de conciencia social.</p>
+                </div>
+            </div>
+
+            <div class="mission-vision-card">
+                <div class="vision-content">
+                    <i class="fas fa-eye"></i>
+                    <h2>Visión</h2>
+                    <p>Ser una Institución líder en la organización de actividades científicas, académicas y gremiales,
+                        participando activamente en la toma de decisiones de las políticas sanitarias del país y siempre
+                        solidaria
+                        con el bienestar de la población.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="gremio-values" id="values">
+        <h2 class="gremio-values-title">Nuestros Valores</h2>
+        <p class="gremio-values-subtitle">Principios que guían nuestro trabajo</p>
+
+        <div class="gremio-values-container">
+            <div class="gremio-value-card" style="animation-delay: 0.1s;">
+                <i class="fas fa-user-shield gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Seguridad del Paciente</h3>
+                <p class="gremio-value-desc">Priorizamos protocolos y prácticas que garantizan la máxima seguridad
+                    durante los procedimientos anestésicos, reduciendo riesgos y complicaciones.</p>
+            </div>
+
+            <div class="gremio-value-card" style="animation-delay: 0.3s;">
+                <i class="fas fa-graduation-cap gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Educación Continua</h3>
+                <p class="gremio-value-desc">Promovemos la actualización constante mediante cursos, talleres y congresos
+                    que mantienen a nuestros miembros a la vanguardia del conocimiento.</p>
+            </div>
+
+            <div class="gremio-value-card" style="animation-delay: 0.5s;">
+                <i class="fas fa-hand-holding-heart gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Ética Profesional</h3>
+                <p class="gremio-value-desc">Nos regimos por los más altos estándares éticos en el ejercicio de la
+                    anestesiología, con integridad y respeto por la vida humana.</p>
+            </div>
+
+            <div class="gremio-value-card" style="animation-delay: 0.7s;">
+                <i class="fas fa-people-arrows gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Trabajo Colaborativo</h3>
+                <p class="gremio-value-desc">Fomentamos la cooperación entre colegas e instituciones para mejorar
+                    continuamente la práctica anestésica en nuestro estado.</p>
+            </div>
+
+            <div class="gremio-value-card" style="animation-delay: 0.9s;">
+                <i class="fas fa-heart gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Humanismo</h3>
+                <p class="gremio-value-desc">Practicamos la medicina con enfoque centrado en el paciente, respetando su
+                    dignidad
+                    y derechos en todo momento.</p>
+            </div>
+
+            <div class="gremio-value-card" style="animation-delay: 1.1s;">
+                <i class="fas fa-balance-scale gremio-value-icon"></i>
+                <h3 class="gremio-value-title">Responsabilidad</h3>
+                <p class="gremio-value-desc">Asumimos con seriedad nuestro compromiso con los pacientes, colegas y la
+                    sociedad
+                    en general.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="gremio-services" id="services">
+        <h2 class="gremio-section-title">Nuestros Servicios</h2>
+        <p class="gremio-section-subtitle">Ofrecemos diversos servicios para nuestros miembros y la comunidad médica de
+            Tamaulipas</p>
+
+        <div class="gremio-services-container">
+            <div class="gremio-services-grid">
+                <div class="gremio-service-card">
+                    <i class="fas fa-certificate gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Certificación Profesional</h3>
+                    <p class="gremio-service-desc">Procesos de evaluación y certificación de competencias para
+                        anestesiólogos conforme a estándares nacionales e internacionales.</p>
+                </div>
+
+                <div class="gremio-service-card">
+                    <i class="fas fa-book-medical gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Educación Médica</h3>
+                    <p class="gremio-service-desc">Programas de educación continua con créditos de valor curricular
+                        reconocidos por instituciones educativas.</p>
+                </div>
+
+                <div class="gremio-service-card">
+                    <i class="fas fa-file-medical gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Dictámenes Especializados</h3>
+                    <p class="gremio-service-desc">Emitimos opiniones técnicas sobre casos complejos y protocolos de
+                        manejo anestésico para instituciones médicas.</p>
+                </div>
+
+                <div class="gremio-service-card">
+                    <i class="fas fa-hospital gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Asesoría Institucional</h3>
+                    <p class="gremio-service-desc">Colaboramos con hospitales para implementar protocolos de seguridad
+                        anestésica y optimizar recursos.</p>
+                </div>
+
+                <div class="gremio-service-card">
+                    <i class="fas fa-search gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Investigación Clínica</h3>
+                    <p class="gremio-service-desc">Promovemos y apoyamos proyectos de investigación en anestesiología y
+                        áreas relacionadas.</p>
+                </div>
+
+                <div class="gremio-service-card">
+                    <i class="fas fa-balance-scale gremio-service-icon"></i>
+                    <h3 class="gremio-service-title">Defensa Profesional</h3>
+                    <p class="gremio-service-desc">Asesoría legal y apoyo a colegas en situaciones relacionadas con su
+                        práctica profesional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="gremio-stats">
+        <div class="gremio-stats-container">
+            <div class="gremio-stat-item" style="animation-delay: 0.1s;">
+                <div class="gremio-stat-number">250+</div>
+                <div class="gremio-stat-label">Miembros Activos</div>
+            </div>
+
+            <div class="gremio-stat-item" style="animation-delay: 0.3s;">
+                <div class="gremio-stat-number">28</div>
+                <div class="gremio-stat-label">Años de Experiencia</div>
+            </div>
+
+            <div class="gremio-stat-item" style="animation-delay: 0.5s;">
+                <div class="gremio-stat-number">40+</div>
+                <div class="gremio-stat-label">Eventos Anuales</div>
+            </div>
+
+            <div class="gremio-stat-item" style="animation-delay: 0.7s;">
+                <div class="gremio-stat-number">15</div>
+                <div class="gremio-stat-label">Hospitales Asociados</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section class="gremio-blog" id="blog">
+        <div class="gremio-blog-container">
+            <h2 class="gremio-section-title">Últimas Noticias y Artículos</h2>
+            <p class="gremio-section-subtitle">Mantente informado con nuestras publicaciones más recientes</p>
+
+            <div class="gremio-blog-grid">
+                <!-- Los artículos se cargarán dinámicamente aquí -->
+            </div>
+
+            <div class="gremio-blog-cta">
+                <a href="#" class="gremio-primary-btn">Ver todas las publicaciones</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gremio-cta" id="contact">
+        <div class="gremio-cta-container">
+            <h2 class="gremio-cta-title">¿Eres anestesiólogo en Tamaulipas?</h2>
+            <p class="gremio-cta-text">Únete a nuestro gremio y forma parte de la comunidad de profesionales
+                comprometidos con la excelencia en anestesiología. Juntos podemos mejorar los estándares de práctica y
+                seguridad en nuestro estado.</p>
+            <a href="#" class="gremio-primary-btn">Contáctanos ahora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gremio-footer">
+        <div class="gremio-footer-container">
+            <div class="gremio-footer-col">
+                <a href="#" class="gremio-footer-logo">
+                    <i class="fas fa-user-md gremio-footer-logo-icon"></i>
+                    <span class="gremio-footer-logo-text">Gremio de Anestesiología</span>
+                </a>
+                <p class="gremio-footer-about">Asociación Civil de profesionales de la salud, sin fines de lucro ni
+                    afiliación política o religiosa. Comprometida con la calidad y seguridad perioperatoria.</p>
+                <div class="gremio-social-links">
+                    <a href="#" class="gremio-social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="gremio-social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="gremio-social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="gremio-social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+
+
+            <div class="gremio-footer-col">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Dirección: [Tu dirección aquí]</p>
+                <p><i class="fas fa-phone"></i> Teléfono: [Tu teléfono]</p>
+                <p><i class="fas fa-envelope"></i> Email: asistencia.gremio@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="gremio-footer-bottom">
+            <p>&copy; 2025 Gremio de Anestesiología de Tamaulipas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/index.js"></script>
+</body>
+
+</html>
